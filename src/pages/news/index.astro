@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNews, formatNewsDate, isoDate } from '../../lib/news';
+
+const posts = await getNews();
+---
+
+<BaseLayout title="News" description="News from the Northwest Arkansas Audubon Society.">
+  <h1>News</h1>
+
+  {
+    posts.length > 0 ? (
+      posts.map((post) => (
+        <article class="field-trip">
+          <h3>
+            <a href={`/news/${post.id}/`}>{post.data.title}</a>
+            {post.data.draft && <span class="badge">Draft</span>}
+          </h3>
+          <p class="trip-meta">
+            <time datetime={isoDate(post.data.date)}>{formatNewsDate(post.data.date)}</time>
+            {post.data.author && <> &middot; By {post.data.author}</>}
+            {post.data.summary && <> &middot; {post.data.summary}</>}
+          </p>
+        </article>
+      ))
+    ) : (
+      <p>No news yet. Check back soon, or follow us on <a href="https://www.facebook.com/nwarkaudubon">Facebook</a>.</p>
+    )
+  }
+</BaseLayout>

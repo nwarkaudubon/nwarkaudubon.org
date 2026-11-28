@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BannerCollage from '../components/BannerCollage.astro';
+import { isPreview } from '../lib/env';
 import '../styles/global.css';
 
 interface Props {
@@ -40,7 +41,7 @@ const fullTitle = title ? `${title} | ${siteName}` : siteName;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
@@ -59,6 +60,13 @@ const fullTitle = title ? `${title} | ${siteName}` : siteName;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {
+      isPreview && (
+        <p class="preview-notice" role="note">
+          <strong>Preview.</strong> This is a test version of the site, not the live site. It may include drafts.
+        </p>
+      )
+    }
     <Header />
     {!image && banner && <BannerCollage />}
     <main id="main">

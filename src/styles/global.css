@@ -151,6 +151,17 @@ main {
   left: 0;
 }
 
+/* Shown only on preview deploys (see src/lib/env.ts), so nobody mistakes it for the live site. */
+.preview-notice {
+  margin: 0;
+  padding: 0.5rem var(--space);
+  background: var(--color-manila);
+  border-bottom: 2px solid var(--color-primary);
+  color: var(--color-text);
+  font-size: 1rem;
+  text-align: center;
+}
+
 /* ---------- Header & nav ---------- */
 
 .site-header {

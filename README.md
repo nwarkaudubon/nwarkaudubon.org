@@ -26,4 +26,8 @@ Pushing to `main` deploys automatically via Netlify.
 
   Wide photos (roughly 3:1 to 2:1) work best; tall ones are cropped. Pages with a featured image don't show the banner. Pass `banner={false}` to `BaseLayout` to show neither.
 
+## Previews
+
+Work on a `develop` branch and push it: Netlify builds a separate test copy of the site (free, it doesn't use deploy credits) with draft news posts visible and a "Preview" bar at the top. Share that link with the board. When it's approved, merge `develop` into `main` to publish. Locally, `npm run dev` also shows drafts.
+
 Setup notes and architecture live in the NWAAS Obsidian vault ("Website Rebuild Plan", "Tech Stack & Accounts").

@@ -2,10 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FieldTripList from '../components/FieldTripList.astro';
 import { getUpcomingTrips, getPastTrips } from '../lib/notion';
+import { getHomeNews, formatNewsDate, isoDate } from '../lib/news';
 
 const upcoming = await getUpcomingTrips();
 // The three most recent past trips (newest first), so the home page always shows recent activity.
 const recent = (await getPastTrips()).slice(0, 3);
+// Newest news post plus any featured ones, nothing older than 90 days (see src/lib/news.ts).
+const news = await getHomeNews();
 ---
 
 <BaseLayout>
@@ -54,4 +57,26 @@ const recent = (await getPastTrips()).slice(0, 3);
   }
 
   <p class="more-link"><a href="/field-trips/">See all field trips and events, including past ones &rarr;</a></p>
+
+  {
+    news.length > 0 && (
+      <section>
+        <h2>News</h2>
+        {news.map((post) => (
+          <article class="field-trip">
+            <h3>
+              <a href={`/news/${post.id}/`}>{post.data.title}</a>
+              {post.data.draft && <span class="badge">Draft</span>}
+            </h3>
+            <p class="trip-meta">
+              <time datetime={isoDate(post.data.date)}>{formatNewsDate(post.data.date)}</time>
+              {post.data.author && <> &middot; By {post.data.author}</>}
+              {post.data.featured && post.data.summary && <> &middot; {post.data.summary}</>}
+            </p>
+          </article>
+        ))}
+        <p class="more-link"><a href="/news/">See all news &rarr;</a></p>
+      </section>
+    )
+  }
 </BaseLayout>

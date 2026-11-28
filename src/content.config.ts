@@ -59,4 +59,40 @@ const archive = defineCollection({
   }),
 });
 
-export const collections = { conservation, archive };
+/*
+  News: short Markdown posts. Each file in src/content/news/ becomes a page at /news/<filename>/
+  and is listed newest first on /news/. To post: copy src/content/news/_TEMPLATE.md to a new
+  file (e.g. chimney-swift-tower.md), fill it in, then commit and rebuild. The filename becomes
+  the web address, so choose it once and don't rename it.
+
+  Home page: shows the newest post, plus any post marked `featured: true`. Nothing older than
+  90 days is shown on the home page, however it's flagged (see src/lib/news.ts).
+
+  Frontmatter:
+    title        headline (required)
+    date         YYYY-MM-DD (required); posts are sorted by this
+    author       byline shown next to the date, e.g. "Taylor Long" (optional)
+    summary      one line shown under the headline on the news list and for featured posts (optional)
+    featured     true to also show it on the home page for up to 90 days (default false)
+    draft        true to keep it off the live site; it still appears in `npm run dev` (default false)
+    image        optional image at the top of the post, a file in public/ (e.g. /images/news/x.jpg)
+    imageAlt     alt text for the image (describe the photo)
+    imageCredit  optional photo credit
+*/
+const news = defineCollection({
+  // Files starting with "_" (like _TEMPLATE.md) are not posts.
+  loader: glob({ pattern: ['**/*.md', '!**/_*'], base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    author: z.string().optional(),
+    summary: z.string().optional(),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+    image: z.string().optional(),
+    imageAlt: z.string().default(''),
+    imageCredit: z.string().optional(),
+  }),
+});
+
+export const collections = { conservation, archive, news };
