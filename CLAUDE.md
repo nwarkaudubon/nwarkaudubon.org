@@ -6,7 +6,7 @@ Docs (private, Obsidian vault "Birding", folder `NWAAS/`): *Website Rebuild Plan
 
 ## Stack and commands
 
-Astro (static) on Netlify (`netlify.toml`, Node 22). Field trips come from Notion at build time. `npm run dev` / `npm run build` / `npm run notion:schema` / `npm run images:resize`. Env vars (`.env`, and Netlify): `NOTION_TOKEN`, `NOTION_FIELD_TRIPS_DB_ID`, `NOTION_RSVP_DB_ID`. Deploys are **manual** (Netlify free plan: 15 credits per production deploy, about 20 a month; each push to `main` is a deploy, so batch commits). A basic paid plan may come later.
+Astro (static) on Netlify (`netlify.toml`, Node 22). Field trips come from Notion at build time. `npm run dev` / `npm run build` / `npm run notion:schema` / `npm run images:resize`. Env vars (`.env`, and Netlify): `NOTION_TOKEN`, `NOTION_FIELD_TRIPS_DB_ID`, `NOTION_RSVP_DB_ID`. The site is live at nwarkaudubon.org (DNS and hosting on Netlify; domain registered at Pair Domains). Deploys are **manual**. Netlify is on the Personal plan (credit-based; production deploys cost credits, branch deploys and previews are free), so still batch commits. The "Powered by Netlify" badge is turned off in Project configuration > General.
 
 ## Layout
 
@@ -45,5 +45,6 @@ Work on the `develop` branch; pushing it creates a Netlify **branch deploy** (a 
 
 - Board must confirm the board list/roles (About) and review the Privacy draft; four place-guide contacts and the treasurer's details need confirming.
 - Mulhollan Blind page has stale text ("Currently (August 2016)", rededication paragraph); "Kenny vs Kelly" Mulhollan name unconfirmed. Link-rot check on old http links.
-- Board vote on the new site, then cutover: see *Domain Cutover Checklist* (domain stays registered at Pair Domains; DNS and hosting move to Netlify; email already on Google; then cancel Pair hosting only).
+- Cutover is done (2026-11-29): Netlify DNS, SSL, SPF/DKIM/DMARC, redirects verified. Still to do, see *Domain Cutover Checklist*: email in/out tests, 2FA at Pair Domains, move the field trip email list off Pair if it lives there, then after 2-4 weeks cancel Pair hosting only (confirm the registration, auto-renew and nameservers are unaffected). Repo cleanup: `git rm -r src/pages/contact src/pages/get-involved` (redirect stubs).
+- Chimney Swift news post (`chimney-swift-tower-update.md`, dated 2026-12-01) is a draft: publish when ready and confirm its "$5,000 goal" wording.
 - Later: membership/donations via Stripe (Phase 2), Notion nonprofit discount, optional sitemap/Search Console, ~120 MB of PDFs in `public/` (consider trimming).
