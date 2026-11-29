@@ -10,7 +10,7 @@ Astro (static) on Netlify (`netlify.toml`, Node 22). Field trips come from Notio
 
 ## Layout
 
-- `src/pages/`: `index` (home), `field-trips/` (list + `[slug]`), `about/` (About & Join), `resources/` (hub; `places-to-bird/`, `conservation/`, books, videos, links, learn-about-birds), `contact`, `donate`, `privacy`, `archive/`, `404.astro`, `trip-redirects.txt.ts` (build helper).
+- `src/pages/`: `index` (home), `field-trips/` (list + `[slug]`), `about/` (About & Join, including Contact), `resources/` (hub; `places-to-bird/`, `conservation/`, books, videos, links, learn-about-birds), `donate`, `privacy`, `archive/`, `404.astro`, `trip-redirects.txt.ts` (build helper).
 - `src/content/`: `conservation/`, `archive/` and `news/` Markdown collections (`src/content.config.ts` documents the frontmatter). Archive = retained but not promoted: footer link only, `noindex`.
 - `src/lib/notion.ts` (API, trips, leaders, RSVP totals, series schedule), `notion-blocks.ts` (blocks to HTML), `notion-images.ts` (copies images locally).
 - `src/data/places.ts`: place-guide PDFs in `public/documents/places-to-bird/`.
