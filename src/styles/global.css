@@ -395,6 +395,11 @@ address {
   color: #ffffff;
 }
 
+/* A button (or a form holding one) inside page or post text: leave room before the next paragraph. */
+.prose .button {
+  margin-bottom: 1.25rem;
+}
+
 .field-trip {
   border-top: 1px solid var(--color-border);
   padding-top: 0.5rem;
@@ -670,6 +675,15 @@ address {
 
 .prose figure {
   margin: 1.5rem 0;
+}
+
+/* Photo in a news post: fills the column, but tall photos are capped so they don't dominate. */
+.prose figure.photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 36rem;
 }
 
 .prose figcaption,

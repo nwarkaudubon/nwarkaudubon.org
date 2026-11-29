@@ -19,7 +19,7 @@ Astro (static) on Netlify (`netlify.toml`, Node 22). Field trips come from Notio
 
 ## News
 
-Markdown posts in `src/content/news/` (copy `_TEMPLATE.md`; the filename is the URL, `/news/<filename>/`). Fields: title, date, summary, featured, draft, image/imageAlt/imageCredit (documented in `src/content.config.ts`). `/news/` lists newest first. The home page shows the newest post plus any `featured: true` post, but **never anything older than 90 days** (`src/lib/news.ts`); drafts show only in `npm run dev` and preview deploys (see Previews below). News is in the main nav, the home page and the footer.
+Markdown posts in `src/content/news/` (copy `_TEMPLATE.md`; the filename is the URL, `/news/<filename>/`). Fields: title, date, summary, featured, draft, image/imageAlt/imageCredit (documented in `src/content.config.ts`). `/news/` lists newest first. The home page shows the newest post plus any `featured: true` post, but **never anything older than 90 days** (`src/lib/news.ts`); drafts show only in `npm run dev` and preview deploys (see Previews below). News is in the main nav, the home page and the footer. Post photos: save in `public/images/news/`, shrink with `npm run images:resize -- public/images/news --size 1600`, and use the `<figure class="photo">` pattern shown in `_TEMPLATE.md` (alt text + caption).
 
 ## Previews (drafts and new features)
 
