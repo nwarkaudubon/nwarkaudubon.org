@@ -3,7 +3,7 @@ title: "Help us build the Chimney Swift tower"
 date: 2026-12-01
 summary: "Thanks to your gifts, the feeders and native plants are in at Mt. Sequoyah. Now we're raising funds for the tower."
 featured: true
-draft: true   # change to false when it's ready to go live
+draft: false
 ---
 
 The Northwest Arkansas Audubon Society is raising money to install a **Chimney Swift tower** and an **array of bird feeders** at Mt. Sequoyah in Fayetteville. Thanks to our donors, the feeders and native plants are already in. The tower is next, and we need your help to build it.
