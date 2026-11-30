@@ -26,6 +26,10 @@ const tripRedirects = {
   },
 };
 
+// When this build started, for /build-info.json (see src/pages/build-info.json.ts). Recorded
+// before any Notion data is read, so an edit made during the build triggers another one later.
+process.env.BUILD_STARTED_AT ??= new Date().toISOString();
+
 export default defineConfig({
   site: 'https://nwarkaudubon.org',
   integrations: [tripRedirects],

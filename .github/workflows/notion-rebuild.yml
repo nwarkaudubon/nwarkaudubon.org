@@ -1,0 +1,55 @@
+# Rebuilds the live site when Notion changes, so field trip edits show up without a manual
+# deploy. Checks three times a day (midnight, 9 AM and 6 PM Arkansas time) and calls the
+# Netlify build hook only if something changed (see scripts/check-notion-changes.mjs).
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   NETLIFY_BUILD_HOOK  the build hook URL for the main branch (Netlify > Build & deploy > Build hooks)
+#   NOTION_TOKEN        the Notion connection's token (the same one Netlify uses)
+#
+# Scheduled runs only happen from the main branch. Run it by hand from the Actions tab
+# ("Run workflow"), optionally forcing a rebuild.
+name: Rebuild when Notion changes
+
+on:
+  schedule:
+    # Cron times are UTC and don't follow daylight saving time, so each check is listed for
+    # both offsets. The script skips whichever line doesn't match today. Keep these two strings
+    # identical to SCHEDULE_CDT below and the other line.
+    - cron: '0 5,14,23 * * *' # midnight, 9 AM, 6 PM in CDT (UTC-5, March to November)
+    - cron: '0 0,6,15 * * *'  # 6 PM, midnight, 9 AM in CST (UTC-6, November to March)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notion-rebuild
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Check for changes
+        id: check
+        run: node scripts/check-notion-changes.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULE_CDT: '0 5,14,23 * * *'
+          FORCE: ${{ inputs.force }}
+
+      - name: Trigger Netlify build
+        if: steps.check.outputs.rebuild == 'true'
+        run: curl --fail --silent --show-error -X POST -d '{}' "$HOOK?trigger_title=Scheduled+Notion+check"
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
