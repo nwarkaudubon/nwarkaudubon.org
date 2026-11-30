@@ -263,15 +263,23 @@ main {
 /* ---------- Reusable pieces ---------- */
 
 /* Fallback banner: full-width row of photos, reshuffled on each page load (BannerCollage.astro).
-   Photos keep their proportions at a fixed height; the row is clipped at the screen edge. */
+   Photos keep their proportions at a fixed height; the row is clipped at the screen edges.
+   A script shifts the row so one photo sits centered. Height shrinks on narrow screens so a
+   phone shows a whole photo in the middle with parts of its neighbors on each side. */
 .banner {
   display: flex;
-  justify-content: center;   /* a short row sits centered on the neutral background */
-  gap: 1px;
-  height: 11rem;
+  justify-content: center;   /* without the script, the row still overflows evenly on both sides */
+  height: clamp(6.5rem, 4rem + 9vw, 11rem);
   overflow: hidden;
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+.banner-track {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1px;
+  height: 100%;
 }
 
 .banner img {

@@ -1,7 +1,8 @@
 ---
 /*
   Fallback banner: a full-width, fixed-height row (a collage) of every image in
-  src/assets/banner/. The order is reshuffled in the browser on every page load.
+  src/assets/banner/. The order is reshuffled in the browser on every page load, and the row
+  is shifted so one photo always sits centered on the screen, with neighbors cut off at the edges.
 
   To add a photo: drop a .jpg/.jpeg/.png/.webp into src/assets/banner/ and rebuild.
   To remove one: delete the file. Any size works; each is resized at build time to a small
@@ -15,7 +16,7 @@ const modules = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-// Rendered at 11rem (176px) tall; 2x that keeps them sharp on high-density screens.
+// Rendered at most 11rem (176px) tall (shorter on phones); 2x that keeps them sharp on high-density screens.
 const images = await Promise.all(
   Object.entries(modules)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -30,23 +31,65 @@ const images = await Promise.all(
   images.length > 0 && (
     <>
       <div class="banner" id="banner" aria-hidden="true">
-        {images.map((img) => (
-          <img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />
-        ))}
+        <div class="banner-track">
+          {images.map((img) => (
+            <img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />
+          ))}
+        </div>
       </div>
       {/* Inline (not bundled) so it runs right after the banner is parsed, before first paint. */}
       <script is:inline>
         (function () {
-          var row = document.getElementById('banner');
-          if (!row) return;
-          var items = Array.prototype.slice.call(row.children);
+          var banner = document.getElementById('banner');
+          var track = banner && banner.firstElementChild;
+          if (!track) return;
+
+          // Shuffle. The middle photo of the shuffled order is the one that sits centered.
+          var items = Array.prototype.slice.call(track.children);
           for (var i = items.length - 1; i > 0; i--) {
             var j = Math.floor(Math.random() * (i + 1));
             var t = items[i]; items[i] = items[j]; items[j] = t;
           }
-          items.forEach(function (el, n) {
-            if (n < 8) el.loading = 'eager'; // the ones most likely on screen
-            row.appendChild(el);
+          items.forEach(function (el) { track.appendChild(el); });
+          var mid = Math.floor(items.length / 2);
+          var center = items[mid];
+          [-2, -1, 0, 1, 2].forEach(function (d) { // the ones on screen first
+            var el = items[mid + d];
+            if (el) el.loading = 'eager';
+          });
+
+          // Line up the centered photo with the middle of the screen. Photos have width/height
+          // attributes, so their size is known before they load. If one side runs short (a very
+          // wide screen), repeat photos from the other end of the order to fill it.
+          var head = 0, tail = items.length - 1;
+          function place() {
+            track.style.transform = 'none';
+            var b = banner.getBoundingClientRect();
+            var guard = items.length * 2;
+            while (guard-- > 0) {
+              var c = center.getBoundingClientRect();
+              var shift = b.left + b.width / 2 - (c.left + c.width / 2);
+              var first = track.firstElementChild.getBoundingClientRect();
+              var last = track.lastElementChild.getBoundingClientRect();
+              if (first.left + shift > b.left) {
+                tail = (tail + items.length) % items.length;
+                track.insertBefore(items[tail].cloneNode(), track.firstElementChild);
+                tail--;
+              } else if (last.right + shift < b.right) {
+                head = head % items.length;
+                track.appendChild(items[head].cloneNode());
+                head++;
+              } else {
+                track.style.transform = 'translateX(' + shift + 'px)';
+                return;
+              }
+            }
+          }
+          place();
+          var timer;
+          window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(place, 100);
           });
         })();
       </script>
